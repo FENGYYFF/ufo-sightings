@@ -1,0 +1,51 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | US UFO Sightings 2026</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #0a0a1a; color: #e0e0e0; line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
+      nav { background: #0d0d28; border-bottom: 1px solid #1a1a40; padding: 1rem 2rem; display: flex; align-items: center; gap: 1rem; }
+      nav a { color: #a0c4ff; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+      nav a:hover { color: #ffd166; }
+      nav .brand { font-size: 1.4rem; color: #ffd166; letter-spacing: 0.05em; }
+      main { flex: 1; max-width: 900px; width: 100%; margin: 0 auto; padding: 2rem 1.5rem; }
+      footer { background: #0d0d28; border-top: 1px solid #1a1a40; padding: 1.5rem 2rem; text-align: center; color: #666; font-size: 0.85rem; }
+      a { color: #a0c4ff; text-decoration: none; }
+      a:hover { color: #ffd166; }
+      h1 { font-size: 2rem; margin-bottom: 1.5rem; color: #ffd166; }
+      article { max-width: 760px; margin: 0 auto; }
+      article h1 { font-size: 2.2rem; }
+      article p { margin-bottom: 1.2rem; font-size: 1.05rem; }
+      .meta { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+      .sighting-card { background: #0d0d28; border: 1px solid #1a1a40; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; transition: border-color 0.2s; }
+      .sighting-card:hover { border-color: #ffd166; }
+      .sighting-card h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+      .sighting-card h2 a { color: inherit; }
+      .sighting-card .info { color: #888; font-size: 0.9rem; margin-bottom: 0.5rem; }
+      .sighting-card .read-more { font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/ufo-sightings" class="brand">UFO Sightings 2026</a>
+      <a href="/ufo-sightings">Home</a>
+      <a href="https://github.com/fengyyff/ufo-sightings">GitHub</a>
+    </nav>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>US UFO & UAP Sightings Archive &mdash; 2026</p>
+    </footer>
+  </body>
+</html>

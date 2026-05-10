@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const sightings = await getCollection('ufo');
+sightings.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout title="Latest Sightings">
+  <h1>Latest US UFO & UAP Sightings</h1>
+  {
+    sightings.map((entry) => (
+      <div class="sighting-card">
+        <h2><a href={`/ufo-sightings/ufo/${entry.data.reportId}`}>{entry.data.title}</a></h2>
+        <div class="info">
+          {entry.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          &nbsp;&middot;&nbsp;
+          {entry.data.location}
+        </div>
+        <a class="read-more" href={`/ufo-sightings/ufo/${entry.data.reportId}`}>Read full report &rarr;</a>
+      </div>
+    ))
+  }
+</BaseLayout>

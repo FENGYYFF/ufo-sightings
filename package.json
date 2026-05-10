@@ -1,0 +1,14 @@
+{
+  "name": "ufo-sightings",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "generate": "node scripts/generate_mock_ufo_data.js"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

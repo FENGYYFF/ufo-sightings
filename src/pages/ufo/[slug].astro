@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('ufo');
+  return entries.map((entry) => ({
+    params: { slug: entry.data.reportId }
+  }));
+}
+
+const { slug } = Astro.params;
+const entries = await getCollection('ufo');
+const entry = entries.find((e) => e.data.reportId === slug);
+
+if (!entry) {
+  return Astro.redirect('/ufo-sightings');
+}
+
+const { Content } = await entry.render();
+---
+
+<BaseLayout title={entry.data.title}>
+  <article>
+    <h1>{entry.data.title}</h1>
+    <div class="meta">
+      {entry.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+      &nbsp;&middot;&nbsp;
+      {entry.data.location}
+    </div>
+    <Content />
+    <p style="margin-top: 2rem;">
+      <a href="/ufo-sightings">&larr; Back to all sightings</a>
+    </p>
+  </article>
+</BaseLayout>
